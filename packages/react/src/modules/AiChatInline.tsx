@@ -1,5 +1,6 @@
 // A chat set inline in the page, where the site renders it, at the height of the
-// `--aic-inline-height` token. Its conversation scrolls inside it.
+// `--aic-inline-height` token. An empty conversation may grow past that height so its starter
+// prompts stay in view; once a turn starts, the conversation scrolls inside the token height.
 
 import { useId, useRef } from 'react';
 import { useAiConnect } from '../AiConnectProvider.tsx';

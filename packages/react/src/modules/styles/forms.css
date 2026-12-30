@@ -70,6 +70,30 @@
   box-shadow: var(--aic-m-raise);
 }
 
+/* The fixed token height leaves the empty state's connection step and suggested prompts short of the
+   conversation's box on a phone. While empty, the inline chat grows with its content and keeps the
+   token as its shortest height; once a turn starts, the fixed height and inner scroll return. */
+.aic-inline:has(.aic-empty) {
+  height: auto;
+  min-height: var(--aic-inline-height);
+}
+
+.aic-inline:has(.aic-empty) .aic-log {
+  flex: 1 0 auto;
+  overflow-y: visible;
+}
+
+/* The popup's log padding matches the tighter empty state when starter prompts show, so the third
+   prompt clears the composer in the 400 by 640 box. */
+.aic-popup .aic-log:has(.aic-suggestions) {
+  padding-block: 8px 0;
+}
+
+.aic-popup .aic-empty:has(.aic-suggestions) {
+  gap: 6px;
+  padding-block: 0;
+}
+
 /* Chromium and Firefox apply `overscroll-behavior: contain` to a box with nothing to scroll too. Set in the page, an
    empty conversation or a question box of one line would then stop the wheel and hold the page the visitor scrolls
    past, so both contain their scroll only while they have one (Conversation.tsx and Composer.tsx). The other forms

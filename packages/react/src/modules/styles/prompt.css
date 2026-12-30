@@ -8,6 +8,17 @@
   padding-block: 4px 18px;
 }
 
+/* With starter prompts, keep the empty state's vertical rhythm tight enough that the prompts fit
+   above the composer in the popup's fixed height. The suggestion buttons keep their tap size. */
+.aic-empty:has(.aic-suggestions) {
+  gap: 8px;
+  padding-block: 0 8px;
+}
+
+.aic-empty:has(.aic-suggestions) .aic-choice-list {
+  gap: 6px;
+}
+
 /* The wallet's ring over the heading, shown by the full page mode while no connection step shows
    its own. */
 .aic-empty-ring {
