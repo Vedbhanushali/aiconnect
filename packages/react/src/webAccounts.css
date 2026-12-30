@@ -236,6 +236,21 @@ svg.aic-web-mark {
   margin: 0;
 }
 
+/* Tighter invite padding when starter prompts follow, so both fit above the composer. */
+.aic-empty:has(.aic-suggestions) .aic-invite {
+  padding: 12px 14px;
+  gap: 8px;
+}
+
+.aic-popup .aic-empty:has(.aic-suggestions) .aic-invite {
+  padding: 8px 12px;
+  gap: 6px;
+}
+
+.aic-popup .aic-empty:has(.aic-suggestions) .aic-suggestions {
+  gap: 6px;
+}
+
 .aic-invite-copy {
   display: grid;
   gap: 4px;
